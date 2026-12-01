@@ -101,3 +101,40 @@ export function breadcrumbListJsonLd({
     })),
   };
 }
+
+/** Journal article (`/blog/[slug]`). Dates and image are omitted when unknown. */
+export function blogPostingJsonLd({
+  baseUrl,
+  path,
+  headline,
+  description,
+  image,
+  datePublished,
+  dateModified,
+}: WithBaseUrl & {
+  path: string;
+  headline: string;
+  description?: string | null;
+  image?: string | null;
+  datePublished?: string | null;
+  dateModified?: string | null;
+}): JsonLdObject {
+  const publisher = {
+    "@type": "Organization",
+    name: "FreshTerra",
+    logo: { "@type": "ImageObject", url: `${baseUrl}/logo.svg` },
+  };
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline,
+    url: `${baseUrl}${path}`,
+    mainEntityOfPage: `${baseUrl}${path}`,
+    ...(description ? { description } : {}),
+    ...(image ? { image: [image] } : {}),
+    ...(datePublished ? { datePublished } : {}),
+    ...(dateModified ? { dateModified } : {}),
+    author: { "@type": "Organization", name: "FreshTerra" },
+    publisher,
+  };
+}

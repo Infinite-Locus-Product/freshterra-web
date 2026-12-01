@@ -26,6 +26,21 @@ export function isNewsPageCmsCacheTag(tag: string): boolean {
   return (CMS_NEWS_PAGE_TAGS as readonly string[]).includes(tag);
 }
 
+/** Next.js cache tags for `GET /api/v1/content/single/blog`. */
+export const CMS_BLOG_PAGE_TAGS = ["cms:blog", "cms:blog-page"] as const;
+
+export const CMS_BLOG_PAGE_REVALIDATE_SECONDS = 600;
+
+/** Next.js cache tags for `GET /api/v1/content/story-webs/:slug`. */
+export const CMS_BLOG_STORY_TAGS = ["cms:story-web", "cms:blog"] as const;
+
+export const CMS_BLOG_STORY_REVALIDATE_SECONDS = 600;
+
+/** Per-story tag so the webhook can bust a single article. */
+export function cmsBlogStoryTag(slug: string): string {
+  return `cms:story-web:${slug}`;
+}
+
 /** Next.js cache tags for `GET /api/v1/content/store-page-webs/:slug`. */
 export const CMS_STORE_PAGE_WEB_TAGS = [
   "cms:store-page-web",
